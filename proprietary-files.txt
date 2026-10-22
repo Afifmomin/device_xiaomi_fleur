@@ -1244,6 +1244,7 @@ system_ext/priv-app/MtkGbaService/MtkGbaService.apk|f7b8f38c7fb81dd47c30d6feee63
 system_ext/priv-app/MtkTelephonyAssist/MtkTelephonyAssist.apk|d20b88c787fed1348ae8709bf24e99537067ac6d
 
 # Radio (IMS)
+vendor/bin/epdg_wod
 vendor/bin/hw/vtservice_hidl
 vendor/bin/volte_imcb
 vendor/bin/volte_imsm_93
@@ -1256,6 +1257,7 @@ vendor/etc/init/init.volte_md_status.rc
 vendor/etc/init/init.volte_stack.rc
 vendor/etc/init/init.volte_ua.rc
 vendor/etc/init/init.vtservice_hidl.rc
+vendor/etc/init/init.wod.rc
 vendor/etc/ipsec/ssl/openssl.cnf
 vendor/etc/ipsec/ipsec.conf
 vendor/etc/ipsec/strongswan.conf
@@ -1263,7 +1265,9 @@ vendor/etc/smsdbvisitor.xml
 vendor/lib/libipsec_ims_shr.so
 vendor/lib/libvolte_core_shr.so
 vendor/lib/libvolte_xdmc_shr.so
+vendor/lib/libwo.so
 vendor/lib64/hw/vendor.mediatek.hardware.videotelephony@1.0-impl.so
+vendor/lib64/libwo.so
 vendor/lib64/vendor.mediatek.hardware.videotelephony@1.0.so;MODULE_SUFFIX=_vendor
 
 # Sensors
