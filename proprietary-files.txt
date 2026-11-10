@@ -1381,8 +1381,7 @@ vendor/firmware/aw8622_mid_f0_need_setup_M_cfg.bin
 vendor/firmware/aw8622_mid_f0_need_setup_Q_cfg.bin
 vendor/firmware/aw8622_mid_f0_need_setup_Z_cfg.bin
 
-# WiFi
-vendor/lib64/libwifi-hal.so:vendor/lib64/libwifi-hal-mtk.so;FIX_SONAME
+
 
 # WiFi (firmware) - from sea OS2.0.4.0.VHZMIXM
 vendor/firmware/WIFI_RAM_CODE_soc2_2_2_1.bin|2f5a5fb0b14d95ff8116d2a285a569b0001af963
