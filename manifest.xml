@@ -1,4 +1,4 @@
-<manifest version="9.0" type="device" target-level="6">
+<manifest version="9.0" type="device" target-level="7">
     <hal format="aidl">
         <name>android.hardware.soundtrigger3</name>
         <version>2</version>
