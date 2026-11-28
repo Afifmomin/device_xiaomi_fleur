@@ -347,7 +347,7 @@ PRODUCT_COPY_FILES += \
 
 # Vibrator
 PRODUCT_PACKAGES += \
-    vendor.qti.hardware.vibrator.service.fleur
+    android.hardware.vibrator-service.fleur
 
 # Wi-Fi
 PRODUCT_PACKAGES += \

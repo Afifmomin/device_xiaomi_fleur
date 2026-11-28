@@ -1,25 +1,37 @@
-Common_CFlags = ["-Wall"]
-Common_CFlags += ["-Werror"]
+// Copyright (C) 2022 StatiX
+// SPDX-License-Identifer: Apache-2.0
 
-cc_binary {
-    name: "vendor.qti.hardware.vibrator.service.fleur",
+cc_library_static {
+    name: "android.hardware.vibrator-impl.fleur",
     vendor: true,
-    relative_install_path: "hw",
-    init_rc: ["vendor.qti.hardware.vibrator.service.fleur.rc"],
-    vintf_fragments: [
-        "vendor.qti.hardware.vibrator.service.fleur.xml",
-    ],
-    cflags: Common_CFlags,
-    srcs: [
-        "service.cpp",
-        "Vibrator.cpp",
-    ],
     shared_libs: [
-        "libcutils",
-        "libutils",
         "libbase",
         "libbinder_ndk",
-        "liblog",
-        "android.hardware.vibrator-V1-ndk",
+        "android.hardware.vibrator-V2-ndk",
     ],
+    export_include_dirs: ["include"],
+    srcs: [
+        "Vibrator.cpp",
+    ],
+    visibility: [
+        ":__subpackages__",
+        "//hardware/interfaces/tests/extension/vibrator:__subpackages__",
+    ],
+}
+
+cc_binary {
+    name: "android.hardware.vibrator-service.fleur",
+    relative_install_path: "hw",
+    init_rc: ["vibrator-fleur.rc"],
+    vintf_fragments: ["vibrator-fleur.xml"],
+    vendor: true,
+    shared_libs: [
+        "libbase",
+        "libbinder_ndk",
+        "android.hardware.vibrator-V2-ndk",
+    ],
+    static_libs: [
+        "android.hardware.vibrator-impl.fleur",
+    ],
+    srcs: ["main.cpp"],
 }
