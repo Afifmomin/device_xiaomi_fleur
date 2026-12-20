@@ -11,7 +11,7 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 $(call inherit-product, device/xiaomi/fleur/device.mk)
 
 # Inherit some common PixelOS stuff.
-$(call inherit-product, vendor/custom/common/common_full_phone.mk)
+$(call inherit-product, vendor/custom/config/common_full_phone.mk)
 
 PRODUCT_NAME := custom_fleur
 PRODUCT_DEVICE := fleur
