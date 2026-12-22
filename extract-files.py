@@ -27,7 +27,7 @@ from extract_utils.utils import (
 )
 
 namespace_imports = [
-	'device/xiaomi/sea',
+	'device/xiaomi/fleur',
 	'hardware/mediatek',
 	'hardware/xiaomi',
 ]
@@ -160,7 +160,7 @@ blob_fixups: blob_fixups_user_type = {
 }
 
 module = ExtractUtilsModule(
-    'sea',
+    'fleur',
     'xiaomi',
     blob_fixups=blob_fixups,
     lib_fixups=lib_fixups,

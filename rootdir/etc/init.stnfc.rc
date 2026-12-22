@@ -1,11 +1,12 @@
 # This file needs to be executed by vendor_init at boot of the device,
 # in normal and FM mode.
 
-# Start the HAL service in all modes (FM, meta, normal)
-on post-fs && property:ro.boot.hwname=fleur
+# Start the HAL service on NFC SKUs (fleur / fleurp)
+on post-fs && property:ro.boot.product.hardware.sku=fleur
     start nfc_hal_service
+    setprop ro.vendor.se.type HCE,UICC
 
-on post-fs && property:ro.boot.hwname=sea
+on post-fs && property:ro.boot.product.hardware.sku=fleurp
     start nfc_hal_service
     setprop ro.vendor.se.type HCE,UICC
 
