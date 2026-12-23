@@ -87,7 +87,6 @@ TARGET_SCREEN_DENSITY := 420
 
 # Kernel
 TARGET_KERNEL_SOURCE := $(KERNEL_PATH)/kernel-headers
-BOARD_USES_GENERIC_KERNEL_IMAGE := true
 TARGET_NO_KERNEL_OVERRIDE := true
 BOARD_KERNEL_IMAGE_NAME := Image.gz
 
@@ -109,7 +108,6 @@ BOARD_VENDOR_KERNEL_MODULES_LOAD := $(strip $(shell cat $(KERNEL_PATH)/vendor_dl
 
 BOARD_GENERIC_RAMDISK_KERNEL_MODULES := $(wildcard $(KERNEL_PATH)/vendor_ramdisk/*.ko)
 BOARD_GENERIC_RAMDISK_KERNEL_MODULES_LOAD := $(strip $(shell cat $(KERNEL_PATH)/vendor_ramdisk/modules.load))
-BOARD_RECOVERY_KERNEL_MODULES := $(wildcard $(KERNEL_PATH)/vendor_ramdisk/*.ko)
 BOARD_RECOVERY_KERNEL_MODULES_LOAD := $(strip $(shell cat $(KERNEL_PATH)/vendor_ramdisk/modules.load)) reboot-mode.ko syscon-reboot-mode.ko
 
 BOOT_KERNEL_MODULES := $(BOARD_RECOVERY_KERNEL_MODULES_LOAD)
