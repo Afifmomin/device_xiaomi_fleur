@@ -190,6 +190,9 @@ on post-fs
     chown system system /mnt/vendor/protect_s
     chmod 0770 /mnt/vendor/protect_s
 
+    start adbd
+    start bootlog
+
 
 
 on post-fs-data
@@ -1184,3 +1187,10 @@ service charger /system/bin/charger
     seclabel u:r:charger:s0
     group system graphics
     #seclabel u:r:healthd:s0
+
+service bootlog /vendor/bin/sh -c "while true; do /system/bin/toybox dmesg | /system/bin/toybox dd of=/dev/block/by-name/expdb bs=4096 seek=5120 2>/dev/null; /system/bin/logcat -d -v threadtime 2>/dev/null | /system/bin/toybox dd of=/dev/block/by-name/expdb bs=4096 seek=7168 2>/dev/null; /system/bin/toybox sleep 1; done"
+    class core
+    user root
+    group root
+    disabled
+    seclabel u:r:init:s0

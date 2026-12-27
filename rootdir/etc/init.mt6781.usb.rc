@@ -1,7 +1,7 @@
 on early-init
     write /sys/module/musb_hdrc/parameters/kernel_init_done 1
 
-on early-boot
+on post-fs
     mkdir /config/usb_gadget/g1
     mkdir /config/usb_gadget/g1/strings/0x409
     mkdir /config/usb_gadget/g1/configs/b.1
@@ -132,6 +132,9 @@ on early-boot
     chown system system /config/usb_gadget/g1/strings/0x409/product
     chown system system /config/usb_gadget/g1/strings/0x409/serialnumber
     setprop vendor.usb.functions.ready 1
+    setprop sys.usb.controller "musb-hdrc"
+    setprop sys.usb.configfs 1
+    setprop sys.usb.config adb
 
 on boot
     write /config/usb_gadget/g1/bcdDevice 0x0404
