@@ -342,4 +342,10 @@ PRODUCT_PACKAGES += \
     libwifi-hal-wrapper
 
 # Inherit the proprietary files
+# Bring-up: enable early ADB without RSA prompt
+PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
+    ro.adb.secure=0 \
+    ro.debuggable=1 \
+    persist.sys.usb.config=mtp,adb
+
 $(call inherit-product, vendor/xiaomi/fleur/fleur-vendor.mk)
