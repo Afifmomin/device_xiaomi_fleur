@@ -30,6 +30,7 @@ on early-init
 
 on init
     write /proc/bootprof "INIT:init"
+    start bootlog
     # Support legacy paths
     symlink /sdcard /mnt/sdcard
 
@@ -191,7 +192,6 @@ on post-fs
     chmod 0770 /mnt/vendor/protect_s
 
     start adbd
-    start bootlog
 
 
 
