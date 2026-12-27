@@ -74,6 +74,7 @@ PRODUCT_BUILD_SUPER_PARTITION := false
 # Rootdir
 PRODUCT_PACKAGES += \
     init.insmod.sh \
+    init.bootlog.sh \
     init.pstore_blk.sh
 
 # Init

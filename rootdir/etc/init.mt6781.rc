@@ -1188,7 +1188,7 @@ service charger /system/bin/charger
     group system graphics
     #seclabel u:r:healthd:s0
 
-service bootlog /vendor/bin/sh -c "while true; do /vendor/bin/toybox_vendor dmesg | /vendor/bin/toybox_vendor dd of=/dev/block/by-name/expdb bs=4096 seek=5120 2>/dev/null; /vendor/bin/toybox_vendor usleep 500000; done"
+service bootlog /vendor/bin/init.bootlog.sh
     class core
     user root
     group root

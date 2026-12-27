@@ -12,6 +12,12 @@ sh_binary {
 }
 
 sh_binary {
+    name: "init.bootlog.sh",
+    src: "bin/init.bootlog.sh",
+    vendor: true,
+}
+
+sh_binary {
     name: "init.pstore_blk.sh",
     src: "bin/init.pstore_blk.sh",
     vendor: true,
